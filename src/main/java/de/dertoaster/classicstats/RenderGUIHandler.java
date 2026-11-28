@@ -9,11 +9,9 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 @EventBusSubscriber(modid = ClassicStatsMod.MODID, value = Dist.CLIENT)
 public class RenderGUIHandler {
 
-	protected static final Minecraft mc = Minecraft.getInstance();
-
 	@SubscribeEvent
 	public static void onGameOverlayRender(RenderGuiEvent.Post event) {
-		OverlayStatistics.render(mc, event.getGuiGraphics());
+		OverlayStatistics.render(Minecraft.getInstance(), event.getGuiGraphics());
 	}
 
 }
