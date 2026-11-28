@@ -10,9 +10,8 @@ public class OverlayStatistics {
 
 	static final Color yellow = new Color(255, 255, 0);
 	
-	//@Override
 	public static void render(final Minecraft minecraft, final GuiGraphics graphics) {
-		if (minecraft.options.renderDebug) {
+		if (minecraft.player == null || minecraft.level == null || minecraft.options.hideGui || minecraft.getDebugOverlay().showDebugScreen()) {
 			return;
 		}
 

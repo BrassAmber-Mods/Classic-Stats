@@ -1,28 +1,19 @@
 package de.dertoaster.classicstats;
 
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
-@Mod.EventBusSubscriber
-@OnlyIn(Dist.CLIENT)
+@EventBusSubscriber(modid = ClassicStatsMod.MODID, value = Dist.CLIENT)
 public class RenderGUIHandler {
 
 	protected static final Minecraft mc = Minecraft.getInstance();
 
 	@SubscribeEvent
-	public static void onGameOverlayRender(RenderGuiOverlayEvent event) {
-		//System.out.println("GameOverlayRenderEvent");
-		switch (event.getPhase()) {
-		case NORMAL:
-			OverlayStatistics.render(mc, event.getGuiGraphics());
-			break;
-		default:
-			break;
-		}
+	public static void onGameOverlayRender(RenderGuiEvent.Post event) {
+		OverlayStatistics.render(mc, event.getGuiGraphics());
 	}
 
 }
