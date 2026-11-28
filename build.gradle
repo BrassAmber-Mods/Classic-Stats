@@ -7,10 +7,10 @@ plugins {
 version = "${mcVersion}-${modVersion}"
 group = 'de.dertoaster.classicstats'
 base.archivesName = modName
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
-    version = '21.1.265'
+    version = '26.3.0.101'
     runs {
         client {
             client()

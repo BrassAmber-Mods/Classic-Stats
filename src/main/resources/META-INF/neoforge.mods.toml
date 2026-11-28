@@ -1,12 +1,10 @@
-modLoader="javafml"
-loaderVersion="[4,)"
 license="All rights reserved"
 
 [[mods]]
 modId="classicstats"
 version="${file.jarVersion}"
 displayName="Classic Stats"
-logoFile="logo.png"
+iconFile="logo.png"
 credits="DerToaster98"
 authors="DerToaster98"
 description='''
@@ -18,13 +16,13 @@ Mod was requested by Brass_Herbalist#9353
 [[dependencies.classicstats]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.265,21.2)"
+versionRange="[26.3.0.101,26.4)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.classicstats]]
 modId="minecraft"
 type="required"
-versionRange="[1.21.1,1.21.2)"
+versionRange="[26.3,26.4)"
 ordering="NONE"
 side="BOTH"
